@@ -1,3 +1,6 @@
+from src.validation import validate_name
+
+
 def farewell(name):
     """Build a farewell message for the given name.
 
@@ -10,6 +13,5 @@ def farewell(name):
     Raises:
         ValueError: If name is not a non-empty string.
     """
-    if not isinstance(name, str) or not name.strip():
-        raise ValueError("name must be a non-empty string")
+    validate_name(name)
     return f"Goodbye, {name}!"
